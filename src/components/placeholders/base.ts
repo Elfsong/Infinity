@@ -5,9 +5,9 @@ export const baseComponent: Component = {
   weight: 1.0,
   symmetry: 'none',
   sockets: {
-    posX: 'base-side', negX: 'base-side',
-    posY: 'base-top',                    // building can sit on top
+    posX: 'void', negX: 'void',          // air on sides (isolated platforms)
+    posY: 'base-top',                    // building sits on top
     negY: 'void',                        // nothing below
-    posZ: 'base-side', negZ: 'base-side',
+    posZ: 'void', negZ: 'void',
   },
 };

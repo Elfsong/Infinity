@@ -11,13 +11,19 @@ import { CELL_SIZE } from './components/meshes';
 async function main(): Promise<void> {
   const { scene, camera, composer, canvas } = createRenderer();
 
-  // Put camera near the center of the grid, slightly above.
+  // Position camera outside the grid, slightly above, looking at the scene center.
   const dims: [number, number, number] = [8, 4, 8];
-  camera.position.set(
+  const sceneCenter = new THREE.Vector3(
     (dims[0] * CELL_SIZE) / 2,
-    dims[1] * CELL_SIZE + 4,
-    (dims[2] * CELL_SIZE) / 2 + 16,
+    (dims[1] * CELL_SIZE) / 2,
+    (dims[2] * CELL_SIZE) / 2,
   );
+  camera.position.set(
+    sceneCenter.x,
+    sceneCenter.y + dims[1] * CELL_SIZE * 0.6,   // a bit above scene top
+    sceneCenter.z + dims[2] * CELL_SIZE * 1.4,   // ~1.4× grid depth behind
+  );
+  camera.lookAt(sceneCenter);
 
   // Subtle ambient so placeholder MeshBasic still reads.
   scene.add(new THREE.AmbientLight(0xffffff, 1.0));

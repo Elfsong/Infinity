@@ -5,11 +5,9 @@ export const corridorComponent: Component = {
   weight: 1.5,
   symmetry: 'rot4',
   sockets: {
-    posX: 'wall',                        // sides (closed)
-    negX: 'wall',
+    posX: 'void', negX: 'void',          // air on sides
     posY: 'roof-seat',
     negY: 'base-top',
-    posZ: 'post-open',                   // connects to hall or another corridor
-    negZ: 'post-open',
+    posZ: 'void', negZ: 'void',
   },
 };

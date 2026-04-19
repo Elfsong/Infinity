@@ -10,6 +10,11 @@ export class FlightCamera {
 
   constructor(camera: THREE.PerspectiveCamera) {
     this.camera = camera;
+    // Seed yaw/pitch from the camera's current orientation so a prior
+    // camera.lookAt(...) call is respected on the first frame.
+    const euler = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
+    this.yaw = euler.y;
+    this.pitch = euler.x;
   }
 
   update(dt: number, input: InputState): void {

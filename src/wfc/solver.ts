@@ -30,6 +30,13 @@ export function solve(req: SolveRequest): SolveResult {
     throw new Error('solve: registry must contain a "void" component');
   }
 
+  // Boundary enforcement: the world outside the grid behaves as void.
+  // - Ground (y=0): only tiles whose negY is 'void' can sit there (no floating roofs below).
+  // - Sky (y=dy-1): only tiles whose posY is 'void' can sit there (no floor without roof above).
+  // - Horizontal edges: all placeholders have 'void' on ±X/±Z already; kept general here
+  //   so adding asymmetric components later won't silently leak off-grid faces.
+  enforceBoundary(grid, reg, table, dx, dy, dz);
+
   // Main loop: observe lowest-entropy uncollapsed cell, propagate, repeat.
   while (true) {
     const next = findLowestEntropy(grid, rng);
@@ -64,6 +71,48 @@ export function solve(req: SolveRequest): SolveResult {
   });
 
   return { status: 'ok', tiles, voidTileIndex };
+}
+
+// For each cell touching the grid boundary, remove tiles whose outward face
+// does not match the implicit 'void' outside the grid, then propagate.
+function enforceBoundary(
+  grid: Grid,
+  reg: Registry,
+  table: ConstraintTable,
+  dx: number, dy: number, dz: number,
+): void {
+  type Check = { cx: number; cy: number; cz: number; dir: Direction };
+  const checks: Check[] = [];
+  for (let z = 0; z < dz; z++) {
+    for (let x = 0; x < dx; x++) {
+      checks.push({ cx: x, cy: 0,      cz: z, dir: 'negY' });
+      checks.push({ cx: x, cy: dy - 1, cz: z, dir: 'posY' });
+    }
+  }
+  for (let y = 0; y < dy; y++) {
+    for (let z = 0; z < dz; z++) {
+      checks.push({ cx: 0,      cy: y, cz: z, dir: 'negX' });
+      checks.push({ cx: dx - 1, cy: y, cz: z, dir: 'posX' });
+    }
+    for (let x = 0; x < dx; x++) {
+      checks.push({ cx: x, cy: y, cz: 0,      dir: 'negZ' });
+      checks.push({ cx: x, cy: y, cz: dz - 1, dir: 'posZ' });
+    }
+  }
+
+  for (const { cx, cy, cz, dir } of checks) {
+    const cell = grid.getCell(cx, cy, cz)!;
+    let changed = false;
+    for (let t = 0; t < reg.tiles.length; t++) {
+      if (!cell.isPossible(t)) continue;
+      const sockets = reg.getTileSockets(reg.tiles[t]!);
+      if (sockets[dir] !== 'void') {
+        cell.remove(t);
+        changed = true;
+      }
+    }
+    if (changed) propagate(grid, cx, cy, cz, table);
+  }
 }
 
 function findLowestEntropy(

@@ -5,9 +5,9 @@ export const roofComponent: Component = {
   weight: 1.0,
   symmetry: 'rot4',
   sockets: {
-    posX: 'eave', negX: 'eave',          // overhanging eaves
+    posX: 'void', negX: 'void',          // air on sides
     posY: 'void',                        // sky above
     negY: 'roof-seat',                   // sits on a hall or corridor
-    posZ: 'eave', negZ: 'eave',
+    posZ: 'void', negZ: 'void',
   },
 };

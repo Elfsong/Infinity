@@ -5,11 +5,9 @@ export const hallComponent: Component = {
   weight: 1.0,
   symmetry: 'rot4',
   sockets: {
-    posX: 'wall',                        // back side (closed)
-    negX: 'wall',
+    posX: 'void', negX: 'void',          // air on sides (isolated halls)
     posY: 'roof-seat',                   // roof piece goes above
     negY: 'base-top',                    // must sit on a base
-    posZ: 'post-open',                   // front: open for corridor
-    negZ: 'post-open',                   // back: open for corridor
+    posZ: 'void', negZ: 'void',
   },
 };
