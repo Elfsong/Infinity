@@ -8,6 +8,6 @@ export const corridorComponent: Component = {
     posX: 'void', negX: 'void',          // air on sides
     posY: 'roof-seat',
     negY: 'base-top',
-    posZ: 'void', negZ: 'void',
+    posZ: 'portal', negZ: 'portal',      // connects halls / other corridors
   },
 };

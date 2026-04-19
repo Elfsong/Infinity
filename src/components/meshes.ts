@@ -71,7 +71,10 @@ export function buildTileMesh(tile: Tile): THREE.Object3D {
       console.warn('buildTileMesh: unknown componentId', tile.componentId);
   }
 
-  group.rotation.y = (Math.PI / 2) * tile.rotation;
+  // rotatedSockets() in types.ts uses CW-around-Y semantics (looking from +Y down).
+  // Three.js's default Y-rotation is CCW when viewed from +Y. To keep the rendered
+  // orientation consistent with the socket table, we apply the opposite sign here.
+  group.rotation.y = -(Math.PI / 2) * tile.rotation;
   return group;
 }
 

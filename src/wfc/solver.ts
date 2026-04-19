@@ -1,5 +1,5 @@
 import type { Registry } from '../components/registry';
-import { buildConstraintTable, type ConstraintTable } from './constraints';
+import { buildConstraintTable, canMatch, type ConstraintTable } from './constraints';
 import { Grid } from './grid';
 import { DIRECTIONS, type Direction } from '../components/types';
 import { createRng } from '../utils/rng';
@@ -106,7 +106,9 @@ function enforceBoundary(
     for (let t = 0; t < reg.tiles.length; t++) {
       if (!cell.isPossible(t)) continue;
       const sockets = reg.getTileSockets(reg.tiles[t]!);
-      if (sockets[dir] !== 'void') {
+      // The outside of the grid is treated as 'void'. A tile's outward face is
+      // valid iff its socket matches 'void' under the same rule the solver uses.
+      if (!canMatch(sockets[dir], 'void')) {
         cell.remove(t);
         changed = true;
       }
