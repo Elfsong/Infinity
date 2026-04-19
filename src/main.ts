@@ -9,7 +9,7 @@ import { FlightCamera } from './render/camera';
 import { CELL_SIZE } from './components/meshes';
 
 async function main(): Promise<void> {
-  const { scene, camera, renderer, canvas } = createRenderer();
+  const { scene, camera, composer, canvas } = createRenderer();
 
   // Put camera near the center of the grid, slightly above.
   const dims: [number, number, number] = [8, 4, 8];
@@ -41,7 +41,7 @@ async function main(): Promise<void> {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     flight.update(dt, input);
-    renderer.render(scene, camera);
+    composer.render();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
