@@ -1,6 +1,9 @@
 # Superpowers brainstorming session files (ephemeral)
 .superpowers/
 
+# Git worktrees (isolated workspaces for feature branches)
+.worktrees/
+
 # Node / Vite
 node_modules/
 dist/
