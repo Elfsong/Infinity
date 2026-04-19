@@ -51,3 +51,21 @@ describe('Registry', () => {
     expect(() => createRegistry([hall, hall])).toThrow(/duplicate/i);
   });
 });
+
+import { placeholderComponents } from '../../src/components/placeholders';
+
+describe('placeholder component set', () => {
+  it('loads into a registry without errors', () => {
+    const reg = createRegistry(placeholderComponents);
+    // 1 + 1 + 4 + 4 + 4 = 14 tiles (void=1, base=1, hall=4, corridor=4, roof=4)
+    expect(reg.tiles.length).toBe(14);
+  });
+
+  it('socket tags match between adjacent types', () => {
+    // At least one pair is compatible: base posY ('base-top') matches hall negY ('base-top').
+    const reg = createRegistry(placeholderComponents);
+    const base = reg.tiles.find((t) => t.componentId === 'base')!;
+    const hall = reg.tiles.find((t) => t.componentId === 'hall')!;
+    expect(reg.getTileSockets(base).posY).toBe(reg.getTileSockets(hall).negY);
+  });
+});
