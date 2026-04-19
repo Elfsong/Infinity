@@ -57,8 +57,9 @@ import { placeholderComponents } from '../../src/components/placeholders';
 describe('placeholder component set', () => {
   it('loads into a registry without errors', () => {
     const reg = createRegistry(placeholderComponents);
-    // 1 + 1 + 4 + 4 + 4 = 14 tiles (void=1, base=1, hall=4, corridor=4, roof=4)
-    expect(reg.tiles.length).toBe(14);
+    // 1 + 1 + 1 + 4 + 4 + 1 + 4 + 4 = 20 tiles
+    // (void, base, tiered-base, hall×4, corridor×4, corner-pavilion, roof×4, double-eave-roof×4)
+    expect(reg.tiles.length).toBe(20);
   });
 
   it('socket tags match between adjacent types', () => {
