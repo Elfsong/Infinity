@@ -13,3 +13,7 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# Accidental tsc emit into source tree
+src/**/*.js
+tests/**/*.js
