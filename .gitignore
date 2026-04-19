@@ -1,0 +1,12 @@
+# Superpowers brainstorming session files (ephemeral)
+.superpowers/
+
+# Node / Vite
+node_modules/
+dist/
+*.log
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
